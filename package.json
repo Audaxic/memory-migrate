@@ -1,6 +1,6 @@
 {
   "name": "@audaxic/memory-migrate",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.1",
   "description": "Migrate memories from Mem0 and SuperMemory into Audaxic Memory.",
   "license": "MIT",
   "type": "module",

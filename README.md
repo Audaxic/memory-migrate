@@ -2,6 +2,8 @@
 
 Move existing memories from **Mem0** or **SuperMemory** into [Audaxic Memory](https://memory.audaxic.com).
 
+> **Beta:** version 0.1 is published under the `beta` tag. Use `npx @audaxic/memory-migrate@beta`, or install it with `npm install -g @audaxic/memory-migrate@beta`.
+
 The tool is deliberately conservative:
 
 - **Dry run by default.** Nothing is written until you pass `--apply`.
@@ -27,14 +29,14 @@ The tool is deliberately conservative:
 export MEM0_API_KEY="..."
 export AUDAXIC_API_KEY="ak_..."
 
-npx @audaxic/memory-migrate mem0 --dry-run
-npx @audaxic/memory-migrate mem0 --apply
+npx @audaxic/memory-migrate@beta mem0 --dry-run
+npx @audaxic/memory-migrate@beta mem0 --apply
 ```
 
 ### Mem0 export file
 
 ```bash
-npx @audaxic/memory-migrate mem0 \
+npx @audaxic/memory-migrate@beta mem0 \
   --file ./mem0-export.json \
   --audaxic-key "$AUDAXIC_API_KEY" \
   --apply
@@ -53,14 +55,14 @@ Supported file shapes:
 export SUPERMEMORY_API_KEY="..."
 export AUDAXIC_API_KEY="ak_..."
 
-npx @audaxic/memory-migrate supermemory --dry-run
-npx @audaxic/memory-migrate supermemory --apply
+npx @audaxic/memory-migrate@beta supermemory --dry-run
+npx @audaxic/memory-migrate@beta supermemory --apply
 ```
 
 Migrate one namespace:
 
 ```bash
-npx @audaxic/memory-migrate supermemory \
+npx @audaxic/memory-migrate@beta supermemory \
   --namespace user_123 \
   --apply
 ```
@@ -68,7 +70,7 @@ npx @audaxic/memory-migrate supermemory \
 ### SuperMemory Settings export
 
 ```bash
-npx @audaxic/memory-migrate supermemory \
+npx @audaxic/memory-migrate@beta supermemory \
   --file ./supermemory-export.json \
   --audaxic-key "$AUDAXIC_API_KEY" \
   --apply
@@ -110,7 +112,7 @@ By default, all memories are imported into the project tied to your Audaxic API 
 Source users, agents, apps, runs, and SuperMemory namespaces remain in metadata, but they do not create separate Audaxic projects.
 
 ```bash
-npx @audaxic/memory-migrate mem0 \
+npx @audaxic/memory-migrate@beta mem0 \
   --audaxic-key "$AUDAXIC_API_KEY" \
   --apply
 ```
@@ -134,7 +136,7 @@ If you need isolation between Mem0 users or SuperMemory namespaces, create the A
 ```
 
 ```bash
-npx @audaxic/memory-migrate mem0 \
+npx @audaxic/memory-migrate@beta mem0 \
   --project-map ./audaxic-projects.json \
   --apply
 ```
@@ -152,7 +154,7 @@ Run directory: .audaxic-migrations/2026-12-08T...-mem0-abc123
 Verify that imported memories still exist:
 
 ```bash
-npx @audaxic/memory-migrate verify \
+npx @audaxic/memory-migrate@beta verify \
   --run .audaxic-migrations/... \
   --audaxic-key "$AUDAXIC_API_KEY"
 ```
@@ -160,7 +162,7 @@ npx @audaxic/memory-migrate verify \
 Rollback only the memories recorded in that run:
 
 ```bash
-npx @audaxic/memory-migrate rollback \
+npx @audaxic/memory-migrate@beta rollback \
   --run .audaxic-migrations/... \
   --audaxic-key "$AUDAXIC_API_KEY" \
   --confirm
@@ -173,7 +175,7 @@ Rollback never touches Mem0 or SuperMemory.
 Re-run with the same run directory:
 
 ```bash
-npx @audaxic/memory-migrate mem0 \
+npx @audaxic/memory-migrate@beta mem0 \
   --resume .audaxic-migrations/... \
   --audaxic-key "$AUDAXIC_API_KEY" \
   --apply

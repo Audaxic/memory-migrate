@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { Command } from 'commander'
 import pc from 'picocolors'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fetchMem0Platform, readMem0File } from './adapters/mem0.js'
 import { fetchSuperMemory, readSuperMemoryFile } from './adapters/supermemory.js'
@@ -9,6 +9,10 @@ import { executeMigration, rollbackRun, verifyRun } from './core/migrate.js'
 import { loadProjectMap, resolveAudaxicKey } from './core/project-map.js'
 import { RunStore } from './core/run-store.js'
 import type { ProjectMapFile, SourceMemory, SourceName } from './types.js'
+
+const { version } = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+) as { version: string }
 
 const program = new Command()
 
@@ -293,7 +297,7 @@ program
 program
   .name('audaxic-migrate')
   .description('Migrate memories from Mem0 and SuperMemory into Audaxic Memory')
-  .version('0.1.0')
+  .version(version)
   .showHelpAfterError()
 
 program.parseAsync(process.argv).catch((error) => {

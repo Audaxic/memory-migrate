@@ -1,6 +1,6 @@
 import { createServer } from 'node:http'
 import { execFile } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
@@ -55,6 +55,10 @@ assert(address && typeof address !== 'string')
 const baseUrl = `http://127.0.0.1:${address.port}`
 
 const cli = path.join(root, 'dist', 'cli.js')
+const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
+const version = await run(process.execPath, [cli, '--version'], { cwd: root })
+assert.equal(version.stdout.trim(), pkg.version)
+
 const common = [
   cli,
   'mem0',
