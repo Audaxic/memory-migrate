@@ -5,6 +5,7 @@ import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { executeMigration, rollbackRun, verifyRun } from '../src/core/migrate.js'
 import { readMem0File } from '../src/adapters/mem0.js'
+import { AudaxicClient } from '../src/audaxic/client.js'
 
 interface StoredMemory {
   id: string
@@ -91,6 +92,30 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await new Promise<void>((resolve) => server.close(() => resolve()))
+})
+
+describe('import retries', () => {
+  it('does not retry a failed import request', async () => {
+    let calls = 0
+    const failing = createServer((_req, res) => {
+      calls++
+      res.writeHead(500, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({ error: 'server error' }))
+    })
+    await new Promise<void>((resolve) => failing.listen(0, '127.0.0.1', () => resolve()))
+    const address = failing.address()
+    if (!address || typeof address === 'string') throw new Error('no server address')
+    try {
+      const client = new AudaxicClient({
+        apiKey: 'ak_test',
+        baseUrl: `http://127.0.0.1:${address.port}`,
+      })
+      await expect(client.importMemories('mem0', 'batch', [])).rejects.toThrow()
+      expect(calls).toBe(1)
+    } finally {
+      await new Promise<void>((resolve) => failing.close(() => resolve()))
+    }
+  })
 })
 
 describe('migration lifecycle', () => {

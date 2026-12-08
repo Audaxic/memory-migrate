@@ -52,6 +52,9 @@ export class AudaxicClient {
   }
 
   async importMemories(source: SourceName, batch: string, memories: ImportMemoryPayload[], dryRun = false): Promise<ImportResponse> {
+    // A timeout or 5xx here is ambiguous: the server may have already written
+    // and metered the batch. Retrying automatically could bill the same
+    // memories twice. Fail the batch instead; a rerun pre-checks /list.
     return await fetchJson<ImportResponse>(
       `${this.baseUrl}/import`,
       {
@@ -64,7 +67,7 @@ export class AudaxicClient {
           memories,
         }),
       },
-      { label: 'Audaxic /import' },
+      { label: 'Audaxic /import', attempts: 1 },
     )
   }
 
