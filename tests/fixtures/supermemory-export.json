@@ -1,0 +1,25 @@
+{
+  "memories": {
+    "items": [
+      {
+        "id": "sm1",
+        "memory": "User prefers dark mode.",
+        "containerTag": "user_123",
+        "metadata": { "source": "chat" },
+        "isStatic": false,
+        "isInference": false,
+        "isForgotten": false,
+        "version": 2,
+        "createdAt": "2026-01-15T10:00:00Z",
+        "updatedAt": "2026-02-01T09:30:00Z"
+      },
+      {
+        "id": "sm2",
+        "memory": "Forgotten fact.",
+        "containerTag": "user_123",
+        "isForgotten": true,
+        "createdAt": "2026-01-01T00:00:00Z"
+      }
+    ]
+  }
+}

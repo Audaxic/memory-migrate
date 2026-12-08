@@ -1,0 +1,22 @@
+{
+  "kind": "mem0_oss_qdrant_export",
+  "source": { "sdk": "python", "vector_store": "qdrant", "collection": "mem0" },
+  "records": [
+    {
+      "id": "m1",
+      "memory": "User prefers Rust for systems work.",
+      "hash": "h1",
+      "created_at": "2026-01-15T10:30:00Z",
+      "updated_at": "2026-01-16T10:30:00Z",
+      "user_id": "alice",
+      "metadata": { "topic": "languages" }
+    },
+    {
+      "id": "m2",
+      "memory": "User lives in Berlin.",
+      "created_at": "2026-02-01T00:00:00Z",
+      "user_id": "bob",
+      "metadata": {}
+    }
+  ]
+}

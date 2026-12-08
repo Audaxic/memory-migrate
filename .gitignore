@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.audaxic-migrations/
+*.tgz
+*.log
+.DS_Store
