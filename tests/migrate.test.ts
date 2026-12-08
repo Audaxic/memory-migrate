@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http'
 import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { executeMigration, rollbackRun, verifyRun } from '../src/core/migrate.js'
 import { readMem0File } from '../src/adapters/mem0.js'
 import { AudaxicClient } from '../src/audaxic/client.js'
@@ -96,24 +96,19 @@ afterAll(async () => {
 
 describe('import retries', () => {
   it('does not retry a failed import request', async () => {
-    let calls = 0
-    const failing = createServer((_req, res) => {
-      calls++
-      res.writeHead(500, { 'Content-Type': 'application/json' })
-      res.end(JSON.stringify({ error: 'server error' }))
-    })
-    await new Promise<void>((resolve) => failing.listen(0, '127.0.0.1', () => resolve()))
-    const address = failing.address()
-    if (!address || typeof address === 'string') throw new Error('no server address')
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ error: 'server error' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
     try {
-      const client = new AudaxicClient({
-        apiKey: 'ak_test',
-        baseUrl: `http://127.0.0.1:${address.port}`,
-      })
+      const client = new AudaxicClient({ apiKey: 'ak_test', baseUrl: 'http://127.0.0.1:9' })
       await expect(client.importMemories('mem0', 'batch', [])).rejects.toThrow()
-      expect(calls).toBe(1)
+      expect(fetchMock).toHaveBeenCalledTimes(1)
     } finally {
-      await new Promise<void>((resolve) => failing.close(() => resolve()))
+      vi.unstubAllGlobals()
     }
   })
 })
